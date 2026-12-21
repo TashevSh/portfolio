@@ -1,0 +1,28 @@
+.bio {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 3%;
+}
+.introduction {
+  max-width: 22em;
+  font-size: clamp(28px, 3.15vw, 55px);
+  letter-spacing: -0.052em;
+  font-weight: 440;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+.description {
+  max-width: 35em;
+  margin-top: 30px;
+  color: var(--subtle);
+  font-size: clamp(16px, 1.35vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.57;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .introduction span { opacity: 1 !important; }
+}
+@media (max-width: 900px) {
+  .bio { grid-template-columns: 1fr; gap: 34px; }
+}

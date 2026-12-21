@@ -1,0 +1,53 @@
+.art {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  filter: var(--art-filter);
+}
+.art canvas { position: absolute; inset: 0; height: 100%; width: 100%; }
+.art canvas:not([hidden]) + img { visibility: hidden; }
+
+/* Keep the fade anchored to the section while the artwork moves. */
+.fade {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    var(--inward),
+    var(--background) 9%,
+    color-mix(in srgb, var(--background) 70%, transparent) 33%,
+    transparent 77%
+  );
+  mask-image:
+    linear-gradient(
+      var(--inward),
+      black 18%,
+      rgb(0 0 0 / 92%) 30%,
+      rgb(0 0 0 / 43%) 55%,
+      rgb(0 0 0 / 10%) 78%,
+      transparent
+    ),
+    linear-gradient(var(--across), black 82%, transparent);
+  mask-composite: intersect;
+}
+.bottom {
+  --inward: to top;
+  --across: to left;
+  right: 0;
+  bottom: 0;
+  width: max(58%, 880px);
+  max-width: 100%;
+  height: clamp(160px, 26%, 300px);
+}
+.top {
+  --inward: to bottom;
+  --across: to right;
+  top: 0;
+  left: 0;
+  width: 76%;
+  height: clamp(90px, 19%, 220px);
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) {
+  .bottom { display: none; }
+}
