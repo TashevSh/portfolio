@@ -1,9 +1,10 @@
 "use client";
 
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/entities/developer";
 import { ThemeToggle } from "@/features/theme-toggle";
+import { DownloadIcon } from "./download-icon";
 import styles from "./header.module.css";
 
 const links = [
@@ -53,8 +54,8 @@ export function Header() {
         <a className={styles.mark} href="#home" aria-label="Tashev Shahzodbek, в начало" onClick={() => setOpen(false)} />
         <div className={styles.controls}>
           <ThemeToggle />
-          <a href={profile.cv} className={`shine shine-button ${styles.download}`} download onClick={() => setOpen(false)}>
-            Резюме <Download size={16} strokeWidth={1.7} aria-hidden />
+          <a href={profile.cv} className={styles.download} download onClick={() => setOpen(false)}>
+            Резюме <DownloadIcon />
           </a>
           <button
             type="button"

@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Tashev Shahzodbek — Full-stack Developer",
-  description: "Веб-разработчик из Ташкента. Проекты для Splay, Центра исламской цивилизации, STV, Humo Documentary, Neovex и Elite Level Renovation, опыт работы и контакты.",
+  description: "Fullstack-разработчик из Ташкента. Проекты для Splay, Центра исламской цивилизации, STV, Humo Documentary, Neovex и Elite Level Renovation, опыт работы и контакты.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

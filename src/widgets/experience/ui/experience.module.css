@@ -17,7 +17,21 @@
 .when { color: var(--subtle); font-size: 15px; }
 .entry h3 { font-size: clamp(25px, 2.7vw, 48px); line-height: 1.14; font-weight: 520; letter-spacing: -.05em; margin-top: 14px; }
 .position { font-size: clamp(17px, 1.43vw, 23px); line-height: 1.34; margin-top: 10px; }
-.description { color: var(--subtle); line-height: 1.56; max-width: 36em; margin-top: 12px; font-size: clamp(16px, 1.2vw, 20px); }
+.description {
+  max-width: 36em;
+  margin-top: 12px;
+  color: var(--subtle);
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+.highlights {
+  margin-top: 1.25em;
+  padding-inline-start: 1.1em;
+  list-style: disc;
+}
+.highlights li::marker { font-size: .8em; }
+.highlights li + li { margin-top: .65em; }
 @media (max-width: 900px) {
   .experience { grid-template-columns: 1fr; gap: 48px; }
   .experience br { display: none; }

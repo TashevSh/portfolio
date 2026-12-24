@@ -4,7 +4,7 @@ import { m, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import styles from "./about.module.css";
 
-const text = "Я Шахзод, фуллстек-разработчик. Делаю сайты, веб-сервисы и приложения для Smart\u00a0TV.";
+const text = "Я Шахзод, fullstack-разработчик с двухлетним коммерческим опытом.";
 const words = text.split(" ");
 
 function Word({ word, index, progress }: { word: string; index: number; progress: MotionValue<number> }) {

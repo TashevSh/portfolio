@@ -104,6 +104,9 @@
   gap: clamp(12px, 1.5vw, 26px);
 }
 .download {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -126,11 +129,26 @@
   transition: opacity 200ms ease-in-out;
 }
 .header:is([data-scrolled], [data-open]) .download,
-.download:is(:hover, [data-shining]) {
+.download:is(:hover, :focus-visible) {
   color: var(--background);
 }
 .header:is([data-scrolled], [data-open]) .download::before,
-.download:is(:hover, [data-shining])::before { opacity: 1; }
+.download:is(:hover, :focus-visible)::before { opacity: 1; }
+.download:focus-visible { outline-color: var(--foreground); }
+.downloadIcon {
+  overflow: visible;
+  transition: color 50ms step-end;
+}
+.downloadIcon circle {
+  fill: var(--background);
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(.25,.8,.25,1);
+}
+.arrows { transition: transform 250ms cubic-bezier(.25,.8,.25,1); }
+.download:is(:hover, :focus-visible) .downloadIcon { color: var(--foreground); }
+.download:is(:hover, :focus-visible) circle { transform: scale(1); }
+.download:is(:hover, :focus-visible) .arrows { transform: translateY(100%); }
 .menuButton { display: none; }
 @media (max-width: 900px) {
   .header { --float-gap: 10px; --bar-height: 56px; }

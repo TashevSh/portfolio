@@ -132,7 +132,7 @@
     overflow: clip;
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .shine:where([data-shining], .shine-button)::after {
+    .shine[data-shining]::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -145,35 +145,11 @@
         transparent 68%
       );
       opacity: .26;
-    }
-    .shine[data-shining]::after {
       animation: shine 820ms cubic-bezier(.3, .05, .25, 1) both;
     }
-    .shine-button::after {
-      --shine-travel: 62%;
-      z-index: -1;
-      opacity: .22;
-      background: linear-gradient(112deg,
-        transparent 31%,
-        rgb(255 255 255 / 10%) 37%,
-        rgb(255 255 255 / 42%) 42%,
-        rgb(255 255 255 / 84%) 46%,
-        white 49%,
-        rgb(255 255 255 / 84%) 52%,
-        rgb(255 255 255 / 42%) 56%,
-        rgb(255 255 255 / 10%) 61%,
-        transparent 67%
-      );
-      transform: translateX(-100%);
-      will-change: transform;
-    }
-    .shine-button[data-shining]::after {
-      animation: shine 900ms linear both;
-    }
-    .dark .shine-button::after { opacity: 1; }
     @keyframes shine {
-      from { transform: translateX(calc(-1 * var(--shine-travel, 80%))); }
-      to { transform: translateX(var(--shine-travel, 80%)); }
+      from { transform: translateX(-80%); }
+      to { transform: translateX(80%); }
     }
   }
   .icon-control {

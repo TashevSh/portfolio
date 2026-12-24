@@ -1,0 +1,33 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Build and check TypeScript
+        run: npm run build
+      - name: Verify Pages export
+        run: |
+          test -s out/index.html
+          test -s out/404.html
+          test -s out/icon

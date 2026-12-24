@@ -1,27 +1,7 @@
 import { ArrowDownToLine } from "lucide-react";
 import { profile } from "@/entities/developer";
+import { records } from "../model/records";
 import styles from "./experience.module.css";
-
-const records = [
-  {
-    company: "Intersoft Tech",
-    period: "Май 2025 — сейчас",
-    position: "Frontend Web Developer",
-    info: "Развиваю Splay, работаю над цифровыми продуктами Центра исламской цивилизации. Участвовал в запуске STV и разработке Ambar.",
-  },
-  {
-    company: "INHA University in Tashkent",
-    period: "2024 — 2028",
-    position: "School of Computer and Information Engineering",
-    info: "Учусь на программе бакалавриата по компьютерной и информационной инженерии.",
-  },
-  {
-    company: "PROWEB",
-    period: "2022 — 2023",
-    position: "Web Development",
-    info: "Окончил курс веб-разработки.",
-  },
-];
 
 export function Experience() {
   return (
@@ -33,12 +13,17 @@ export function Experience() {
         </a>
       </div>
       <ol>
-        {records.map(({ company, period, position, info }) => (
-          <li key={company} className={styles.entry}>
+        {records.map(({ organization, period, position, highlights, info }) => (
+          <li key={organization} className={styles.entry}>
             <p className={styles.when}>{period}</p>
-            <h3>{company}</h3>
-            <p className={styles.position}>{position}</p>
-            <p className={styles.description}>{info}</p>
+            <h3>{organization}</h3>
+            <p className={styles.position} lang="en">{position}</p>
+            {highlights && (
+              <ul className={`${styles.description} ${styles.highlights}`}>
+                {highlights.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
+            {info && <p className={styles.description}>{info}</p>}
           </li>
         ))}
       </ol>

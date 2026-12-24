@@ -106,8 +106,33 @@
   letter-spacing: -0.026em;
   transition: translate 120ms;
 }
-.actions .primary svg { height: 21px; width: 21px; transition: transform 240ms; }
-.actions .primary:hover svg { transform: translate(2px, 2px); }
+.projectArrow {
+  --arrow-padding: 7px;
+  display: grid;
+  margin-inline: calc(-1 * var(--arrow-padding));
+  border-radius: 50%;
+  overflow: clip;
+}
+.projectArrow svg {
+  grid-area: 1 / 1;
+  box-sizing: content-box;
+  width: 21px;
+  height: 21px;
+  padding: var(--arrow-padding);
+  transition: transform 250ms cubic-bezier(.25,.8,.25,1);
+}
+.projectArrow svg:last-child {
+  border-radius: inherit;
+  color: var(--foreground);
+  background: var(--background);
+  transform: translate(-75%, -75%) scale(.65);
+}
+.primary:is(:hover, :focus-visible) .projectArrow svg:first-child {
+  transform: translate(75%, 75%) scale(.65);
+}
+.primary:is(:hover, :focus-visible) .projectArrow svg:last-child {
+  transform: none;
+}
 .github {
   display: inline-flex;
   align-items: center;
@@ -116,8 +141,16 @@
   font-weight: 480;
   padding-block: 12px;
 }
-.github svg:last-child { color: var(--subtle); margin-left: -4px; transition: transform 240ms; }
-.github:hover svg:last-child { transform: translate(3px, -3px); }
+.github svg:last-child { color: var(--subtle); margin-left: -4px; transition: color 200ms; }
+.github:is(:hover, :focus-visible) svg:last-child { color: var(--foreground); }
+.githubLabel { display: flex; overflow: clip; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .githubLabel span {
+    text-shadow: 0 1lh currentColor;
+    transition: transform 240ms cubic-bezier(.25,.8,.25,1);
+  }
+  .github:is(:hover, :focus-visible) .githubLabel span { transform: translateY(-100%); }
+}
 .location {
   position: absolute;
   bottom: var(--footer-inset);
@@ -152,6 +185,7 @@
   .hero::after { background: linear-gradient(to bottom, var(--background), transparent 20%); }
   .actions { gap: clamp(22px, 6vw, 40px); margin-top: 32px; }
   .actions .primary { font-size: 14px; gap: 13px; height: 50px; padding-inline: 21px; }
+  .projectArrow { --arrow-padding: 5px; }
   .github { font-size: 15px; gap: 7px; }
   .github svg:first-child { width: 19px; }
 }
@@ -160,6 +194,7 @@
   .content { padding-block: 270px 91px; }
   .actions { gap: 17px; }
   .actions .primary { padding-inline: 16px; gap: 7px; font-size: 13px; }
+  .projectArrow { --arrow-padding: 4px; }
   .github svg:last-child { display: none; }
   .name { font-size: 14.2vw; }
 }
