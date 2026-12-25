@@ -6,6 +6,45 @@
 }
 .project:nth-child(even) { transform: translateY(clamp(32px, 4vw, 72px)); }
 .project:nth-last-child(2) { margin-bottom: clamp(32px, 4vw, 72px); }
+.allProjects {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: fit-content;
+  min-height: clamp(52px, 4.1vw, 68px);
+  margin: clamp(44px, 5vw, 84px) auto 0;
+  padding: 0 clamp(24px, 2vw, 38px);
+  border-radius: 100px;
+  color: var(--background);
+  background: var(--polish);
+  font-size: clamp(15px, 1.12vw, 19px);
+  font-weight: 550;
+}
+.allProjects:focus-visible { outline-color: var(--foreground); }
+.allProjectsArrow {
+  display: grid;
+  margin-inline: -7px;
+  border-radius: 50%;
+  overflow: clip;
+}
+.allProjectsArrow svg {
+  grid-area: 1 / 1;
+  box-sizing: content-box;
+  padding: 7px;
+  transition: transform 240ms cubic-bezier(.25,.8,.25,1);
+}
+.allProjectsArrow svg:last-child {
+  border-radius: inherit;
+  background: var(--background);
+  color: var(--foreground);
+  transform: translateX(-100%) scale(.7);
+}
+.allProjects:focus-visible .allProjectsArrow svg:first-child { transform: translateX(100%) scale(.7); }
+.allProjects:focus-visible .allProjectsArrow svg:last-child { transform: none; }
+@media (hover: hover) {
+  .allProjects:hover .allProjectsArrow svg:first-child { transform: translateX(100%) scale(.7); }
+  .allProjects:hover .allProjectsArrow svg:last-child { transform: none; }
+}
 .card {
   display: block;
   width: 100%;
@@ -32,6 +71,8 @@
 .preview {
   display: block;
   width: 84%;
+  /* Keep the entrance animation out of scroll restoration on reload. */
+  overflow-anchor: none;
   border-radius: clamp(6px, .85vw, 16px);
   box-shadow: 0 2px 5px rgb(0 0 0 / 18%), 0 24px 52px -8px rgb(0 0 0 / 42%);
   transition: box-shadow 340ms;
@@ -62,55 +103,6 @@
   .card:hover .preview { box-shadow: 0 28px 65px rgb(0 0 0 / 52%); }
   .card:hover .caption svg { transform: translate(3px, -3px); }
 }
-.overlay {
-  display: grid;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: clamp(14px, 4vw, 60px);
-  background: rgb(0 0 0 / 76%);
-  animation: appear 180ms ease-out;
-}
-.dialog {
-  position: relative;
-  margin: auto;
-  width: min(100%, 780px);
-  background: var(--background);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  border-radius: 22px;
-  outline: none;
-  animation: expand 360ms cubic-bezier(.15,.8,.18,1);
-}
-.close {
-  position: absolute;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  right: 16px;
-  top: 16px;
-  width: 44px;
-  height: 44px;
-  color: white;
-  background: #111114;
-  border: 1px solid rgb(255 255 255 / 26%);
-  border-radius: 50%;
-}
-.close:hover { background: #303034; }
-.detailImage { width: 100%; border-bottom: 1px solid var(--line); }
-.detailBody { padding: clamp(23px, 3vw, 40px); }
-.detailBody p {
-  margin-top: 14px;
-  color: var(--subtle);
-  line-height: 1.62;
-  font-size: clamp(16px, 1.15vw, 19px);
-}
-.detailBody a { display: inline-flex; gap: 10px; margin-top: 26px; align-items: center; font-weight: 530; }
-.detailBody a:hover { text-decoration: underline; text-underline-offset: 5px; }
-@keyframes appear { from { opacity: 0; } }
-@keyframes expand { from { transform: translateY(32px) scale(.97); opacity: 0; } }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .project:nth-child(even) { transform: none; }

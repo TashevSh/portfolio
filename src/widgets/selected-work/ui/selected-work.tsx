@@ -1,4 +1,6 @@
-import { projects } from "@/entities/project";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { featuredProjects } from "@/entities/project";
 import { ProjectCard } from "./project-card";
 import styles from "./work.module.css";
 
@@ -8,8 +10,15 @@ export function SelectedWork() {
       <div className="frame">
         <h2 id="work-title" className="section-title">Избранные проекты</h2>
         <div className={styles.grid}>
-          {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
+        <Link className={styles.allProjects} href="/projects">
+          Смотреть все
+          <span className={styles.allProjectsArrow} aria-hidden>
+            <ArrowRight size={21} />
+            <ArrowRight size={21} />
+          </span>
+        </Link>
       </div>
     </section>
   );

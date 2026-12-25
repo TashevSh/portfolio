@@ -1,20 +1,30 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/entities/developer";
 import { ThemeToggle } from "@/features/theme-toggle";
 import { DownloadIcon } from "./download-icon";
 import styles from "./header.module.css";
 
-const links = [
+const homeLinks = [
   ["#work", "Проекты"],
   ["#about", "Обо мне"],
   ["#experience", "Опыт"],
   ["#contacts", "Контакты"],
 ];
 
-export function Header() {
+const projectLinks = [
+  ["/", "Главная"],
+  ["/#about", "Обо мне"],
+  ["/#experience", "Опыт"],
+  ["#contacts", "Контакты"],
+];
+
+export function Header({ page = "home" }: { page?: "home" | "projects" }) {
+  const links = page === "home" ? homeLinks : projectLinks;
+  const LogoLink = page === "home" ? "a" : Link;
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -51,7 +61,7 @@ export function Header() {
   return (
     <header ref={header} className={styles.header} data-open={open || undefined}>
       <div className={`frame ${styles.inner}`}>
-        <a className={styles.mark} href="#home" aria-label="Tashev Shahzodbek, в начало" onClick={() => setOpen(false)} />
+        <LogoLink className={styles.mark} href={page === "home" ? "#home" : "/"} aria-label="Tashev Shahzodbek, на главную" onClick={() => setOpen(false)} />
         <div className={styles.controls}>
           <ThemeToggle />
           <a href={profile.cv} className={styles.download} download onClick={() => setOpen(false)}>
@@ -75,9 +85,10 @@ export function Header() {
           className={styles.nav}
           data-lenis-prevent={open || undefined}
         >
-          {links.map(([href, text]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{text}</a>
-          ))}
+          {links.map(([href, text]) => {
+            const NavLink = href.startsWith("#") ? "a" : Link;
+            return <NavLink key={href} href={href} onClick={() => setOpen(false)}>{text}</NavLink>;
+          })}
         </nav>
       </div>
     </header>

@@ -37,6 +37,11 @@
 }
 .tools a:is(:hover, :focus-visible) { color: color-mix(in srgb, var(--brand) 48%, var(--foreground)); }
 .tools a:is(:hover, :focus-visible) > * { color: var(--brand); }
+.pythonYellow {
+  color: var(--foreground);
+  transition: color 220ms ease;
+}
+.tools a:is(:hover, :focus-visible) .pythonYellow { color: #ffd43b; }
 .tools [data-brand="nextdotjs"] svg { border-radius: 50%; }
 .tools [data-brand="nextdotjs"]:is(:hover, :focus-visible) svg {
   background-color: white;

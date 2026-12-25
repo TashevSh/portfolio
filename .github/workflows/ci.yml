@@ -29,5 +29,6 @@ jobs:
       - name: Verify Pages export
         run: |
           test -s out/index.html
+          test -s out/projects.html
           test -s out/404.html
           test -s out/icon
