@@ -52,11 +52,12 @@
   border-radius: 18px;
 }
 .stage {
+  --radius: clamp(14px, 1.6vw, 26px);
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 1.47;
-  border-radius: clamp(14px, 1.6vw, 26px);
+  border-radius: var(--radius);
   overflow: hidden;
   background: radial-gradient(ellipse at 76% 0, var(--light), transparent 70%), var(--shade);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
@@ -78,6 +79,28 @@
   transition: box-shadow 340ms;
 }
 .screen { border-radius: inherit; transition: scale 460ms cubic-bezier(.16,.8,.24,1); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .card:not(:focus) [data-reveal="pending"] { opacity: 0; }
+  .stage[data-reveal="shown"] {
+    animation: stage-in 700ms cubic-bezier(.32,.65,.22,1);
+  }
+  .stage[data-reveal="shown"] .preview {
+    animation: settle 820ms cubic-bezier(.2,.75,.2,1);
+  }
+  .caption[data-reveal="shown"] {
+    animation: caption-in 440ms cubic-bezier(.2,.75,.2,1);
+  }
+}
+@keyframes stage-in {
+  from { clip-path: inset(0 0 100% round var(--radius)); opacity: .45; }
+  to { clip-path: inset(0 round var(--radius)); opacity: 1; }
+}
+@keyframes settle {
+  from { scale: 1.1; }
+}
+@keyframes caption-in {
+  from { opacity: 0; translate: 0 10px; }
+}
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .preview { transform: none !important; }
 }

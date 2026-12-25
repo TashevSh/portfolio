@@ -13,11 +13,15 @@ function TechnologyIcon({ tool }: { tool: (typeof technologies)[number] }) {
 export function TechStack() {
   return (
     <div className={styles.stack}>
-      <h3 id="stack-title">Мой стек</h3>
+      <h3 id="stack-title" data-enter="heading">Мой стек</h3>
       <div className={styles.scroll}>
         <ul aria-labelledby="stack-title" className={styles.tools}>
-          {technologies.map((tool) => (
-            <li key={tool.slug}>
+          {technologies.map((tool, index) => (
+            <li
+              key={tool.slug}
+              data-enter="content"
+              style={{ "--enter-delay": `${(index % 10) * 24}ms` } as CSSProperties}
+            >
               <a
                 href={tool.href}
                 target="_blank"

@@ -4,6 +4,7 @@ import { m, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { PointerEvent } from "react";
 import { ProjectDialog, ProjectImage, type WebsiteProject } from "@/entities/project";
+import { revealOnScroll } from "@/shared/lib/reveal-on-scroll";
 import styles from "./work.module.css";
 
 const response = { stiffness: 160, damping: 24 };
@@ -36,19 +37,12 @@ export function ProjectCard({ project }: { project: WebsiteProject }) {
           onPointerLeave={reset}
           onClick={reset}
         >
-          <span className={styles.stage} data-project={project.id}>
-            <m.span
-              className={styles.preview}
-              style={{ rotateX, rotateY }}
-              initial={{ y: "12%", scale: 0.92 }}
-              whileInView={{ y: 0, scale: 1 }}
-              viewport={{ amount: 0.2, once: true }}
-              transition={{ duration: 0.85 }}
-            >
+          <span className={styles.stage} data-project={project.id} ref={revealOnScroll}>
+            <m.span className={styles.preview} style={{ rotateX, rotateY }}>
               <ProjectImage className={styles.screen} project={project} />
             </m.span>
           </span>
-          <span className={styles.caption}>
+          <span className={styles.caption} ref={revealOnScroll}>
             <span>
               <span className={styles.title}>{project.title}</span>
               <span className={styles.category}>{project.category}</span>

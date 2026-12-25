@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { ViewTransition, useEffect, useRef, useState, type ComponentProps } from "react";
 import { profile } from "@/entities/developer";
 import { ThemeToggle } from "@/features/theme-toggle";
 import { DownloadIcon } from "./download-icon";
@@ -22,9 +22,21 @@ const projectLinks = [
   ["#contacts", "Контакты"],
 ];
 
+function HomeLink(props: ComponentProps<typeof Link>) {
+  return <Link {...props} transitionTypes={["to-home"]} />;
+}
+
 export function Header({ page = "home" }: { page?: "home" | "projects" }) {
+  return (
+    <ViewTransition name="site-header">
+      <Navigation page={page} />
+    </ViewTransition>
+  );
+}
+
+function Navigation({ page }: { page: "home" | "projects" }) {
   const links = page === "home" ? homeLinks : projectLinks;
-  const LogoLink = page === "home" ? "a" : Link;
+  const LogoLink = page === "home" ? "a" : HomeLink;
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -86,7 +98,7 @@ export function Header({ page = "home" }: { page?: "home" | "projects" }) {
           data-lenis-prevent={open || undefined}
         >
           {links.map(([href, text]) => {
-            const NavLink = href.startsWith("#") ? "a" : Link;
+            const NavLink = href.startsWith("#") ? "a" : HomeLink;
             return <NavLink key={href} href={href} onClick={() => setOpen(false)}>{text}</NavLink>;
           })}
         </nav>

@@ -16,7 +16,7 @@ export type WebsiteProject = ProjectInfo & {
   kind: "website";
   featuredOrder?: number;
   detail: string;
-  links: [ProjectLink, ...ProjectLink[]];
+  links?: [ProjectLink, ...ProjectLink[]];
 };
 
 type SystemProject = ProjectInfo & {
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     category: "Система для персонала",
     alt: "Логотип «Говорит Ташкент» на оранжевом фоне",
     links: [{ href: "https://www.govorit-tashkent.uz/", label: "Сайт проекта" }],
-    description: "С нуля разработал внутреннюю систему для персонала Govorit Tashkent. Спроектировал базу данных, реализовал серверную логику и создал интерфейс для сотрудников.",
+    description: "С нуля разработал внутреннюю систему для персонала Govorit Tashkent. Спроектировал базу данных, реализовал серверную логику и создал интерфейс для сотрудников. Взял на себя и задачи DevOps — настроил сервер и развернул на нём приложение.",
   },
   {
     id: "iccu",
@@ -115,6 +115,24 @@ export const projects: Project[] = [
     description: "Самостоятельно разработал весь сайт HD Magazine — онлайн-журнала Humo Documentary о людях, местах и традициях Центральной Азии.",
     detail: "Реализовал поиск по журналу, страницы авторов и фотогалереи. Для редакции добавил предпросмотр статей.",
     links: [{ href: "https://mag.humodoc.com/", label: "Открыть журнал" }],
+  },
+  {
+    id: "imam-al-bukhari",
+    kind: "website",
+    title: "Имам аль-Бухари",
+    category: "Сайт мемориального комплекса",
+    alt: "Мечеть с голубыми куполами на главной странице комплекса Имама аль-Бухари",
+    description: "Разработал сайт с медиатекой на русском, узбекском и английском языках.",
+    detail: "Создал собственную CMS на Django, где редакторы публикуют статьи и новости, управляют переводами и загружают фотографии и видео.",
+  },
+  {
+    id: "kmax-tv",
+    kind: "system",
+    preview: "logo",
+    title: "KMAX TV",
+    category: "Приложение для Smart TV",
+    alt: "Логотип KMAX TV на тёмном фоне с объёмными фиолетовыми петлями",
+    description: "Разработал KMAX TV — онлайн-кинотеатр для телевизоров на Tizen и webOS. В приложении можно выбрать фильм или сериал по настроению и продолжить просмотр с того места, где остановились.",
   },
   {
     id: "sharof-rashidov",

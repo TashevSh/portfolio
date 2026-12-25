@@ -1,0 +1,60 @@
+:root:active-view-transition-type(to-projects, to-home)::view-transition {
+  pointer-events: none;
+}
+
+/* Switch the navigation as the wave reaches the top of the viewport. */
+::view-transition-group(site-header) {
+  z-index: 1;
+  animation-duration: 260ms;
+  animation-delay: var(--header-delay, 0ms);
+  animation-timing-function: cubic-bezier(.22,.8,.24,1);
+}
+::view-transition-old(site-header) { animation: header-out 120ms ease-in var(--header-delay, 0ms) both; }
+::view-transition-new(site-header) { animation: header-in 160ms ease-out calc(var(--header-delay, 0ms) + 90ms) both; }
+
+@keyframes header-out { to { opacity: 0; } }
+@keyframes header-in { from { opacity: 0; } }
+
+@supports (clip-path: shape(from 0 0, line to 100% 0, close)) {
+  :root:active-view-transition-type(to-projects) { --header-delay: 300ms; }
+
+  :root:active-view-transition-type(to-projects, to-home)::view-transition-image-pair(root) {
+    background: linear-gradient(105deg, var(--card), var(--subtle) 24%, var(--foreground) 38%, var(--card) 58%, var(--subtle) 90%);
+  }
+  :root:active-view-transition-type(to-projects, to-home)::view-transition-old(root),
+  :root:active-view-transition-type(to-projects, to-home)::view-transition-new(root) {
+    --edge: 0%;
+    --rim: 0px;
+    mix-blend-mode: normal;
+    animation: page-sweep 600ms cubic-bezier(.58,0,.42,1) both;
+  }
+  :root:active-view-transition-type(to-projects)::view-transition-new(root),
+  :root:active-view-transition-type(to-home)::view-transition-old(root) {
+    --edge: 100%;
+    --rim: clamp(8px, 1.6vmin, 18px);
+  }
+  :root:active-view-transition-type(to-home)::view-transition-old(root),
+  :root:active-view-transition-type(to-home)::view-transition-new(root) {
+    animation-direction: reverse;
+  }
+
+  /* Two complementary cuts expose a thin, tapered strip of silver. */
+  @keyframes page-sweep {
+    from {
+      clip-path: shape(from 0 var(--edge), hline to 100%, vline to calc(100% + 8vmin),
+        curve to 0 calc(100% + 25vmin) with 64% calc(100% - 17vmin + var(--rim)) / 36% calc(100% + 40vmin), close);
+    }
+    to {
+      clip-path: shape(from 0 var(--edge), hline to 100%, vline to -22vmin,
+        curve to 0 -5vmin with 64% calc(-47vmin + var(--rim)) / 36% 10vmin, close);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

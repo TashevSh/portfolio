@@ -13,5 +13,5 @@ function subscribe(onChange: () => void) {
 
 export function SmoothScroll() {
   const enabled = useSyncExternalStore(subscribe, () => window.matchMedia(motionQuery).matches, () => false);
-  return enabled ? <ReactLenis root options={{ autoRaf: true, anchors: true }} /> : null;
+  return enabled ? <ReactLenis root options={{ autoRaf: true, anchors: true, stopInertiaOnNavigate: true }} /> : null;
 }
