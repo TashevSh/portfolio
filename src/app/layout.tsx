@@ -5,6 +5,7 @@ import { SmoothScroll } from "./providers/smooth-scroll";
 import "@fontsource-variable/inter";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./page-transition.css";
 
 export const metadata: Metadata = {
   title: "Tashev Shahzodbek — Full-stack Developer",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className="antialiased" suppressHydrationWarning>
+    // Keep a viewport-sized snapshot when React transitions the header separately.
+    <html lang="ru" className="antialiased" style={{ viewTransitionName: "root" }} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <AnimationProvider>

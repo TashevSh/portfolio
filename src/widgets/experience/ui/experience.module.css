@@ -5,33 +5,10 @@
 }
 .experience h2 { font-size: clamp(38px, 4.85vw, 84px); }
 @media (min-width: 901px) and (min-height: 520px) {
-  .experience > div { position: sticky; top: 120px; align-self: start; }
+  .intro { position: sticky; top: 120px; align-self: start; }
 }
 .resume { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; border-bottom: 1px solid var(--strong-line); padding-bottom: 5px; }
 .resume:hover { border-color: currentColor; }
-.entry + .entry {
-  margin-top: clamp(30px, 3vw, 52px);
-  padding-top: clamp(30px, 3vw, 52px);
-  border-top: 1px solid var(--line);
-}
-.when { color: var(--subtle); font-size: 15px; }
-.entry h3 { font-size: clamp(25px, 2.7vw, 48px); line-height: 1.14; font-weight: 520; letter-spacing: -.05em; margin-top: 14px; }
-.position { font-size: clamp(17px, 1.43vw, 23px); line-height: 1.34; margin-top: 10px; }
-.description {
-  max-width: 36em;
-  margin-top: 12px;
-  color: var(--subtle);
-  font-size: clamp(16px, 1.2vw, 20px);
-  line-height: 1.56;
-  text-wrap: pretty;
-}
-.highlights {
-  margin-top: 1.25em;
-  padding-inline-start: 1.1em;
-  list-style: disc;
-}
-.highlights li::marker { font-size: .8em; }
-.highlights li + li { margin-top: .65em; }
 @media (max-width: 900px) {
   .experience { grid-template-columns: 1fr; gap: 48px; }
   .experience br { display: none; }

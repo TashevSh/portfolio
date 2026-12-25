@@ -1,25 +1,17 @@
 "use client";
 
-import Lenis from "lenis";
-import { useEffect } from "react";
+import { ReactLenis } from "lenis/react";
+import { useSyncExternalStore } from "react";
+
+const motionQuery = "(prefers-reduced-motion: no-preference)";
+
+function subscribe(onChange: () => void) {
+  const motion = window.matchMedia(motionQuery);
+  motion.addEventListener("change", onChange);
+  return () => motion.removeEventListener("change", onChange);
+}
 
 export function SmoothScroll() {
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    let lenis: Lenis | undefined;
-
-    function syncScroll() {
-      lenis?.destroy();
-      lenis = motion.matches ? new Lenis({ autoRaf: true, anchors: true }) : undefined;
-    }
-
-    syncScroll();
-    motion.addEventListener("change", syncScroll);
-    return () => {
-      motion.removeEventListener("change", syncScroll);
-      lenis?.destroy();
-    };
-  }, []);
-
-  return null;
+  const enabled = useSyncExternalStore(subscribe, () => window.matchMedia(motionQuery).matches, () => false);
+  return enabled ? <ReactLenis root options={{ autoRaf: true, anchors: true, stopInertiaOnNavigate: true }} /> : null;
 }

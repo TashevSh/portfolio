@@ -2,16 +2,14 @@
 
 import { m, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { Dialog } from "radix-ui";
 import type { PointerEvent } from "react";
-import type { Project } from "@/entities/project";
-import { ProjectDetails } from "./project-details";
-import { ProjectImage } from "./project-image";
+import { ProjectDialog, ProjectImage, type WebsiteProject } from "@/entities/project";
+import { revealOnScroll } from "@/shared/lib/reveal-on-scroll";
 import styles from "./work.module.css";
 
 const response = { stiffness: 160, damping: 24 };
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: WebsiteProject }) {
   const reduceMotion = useReducedMotion();
   const rotateX = useSpring(0, response);
   const rotateY = useSpring(0, response);
@@ -29,40 +27,30 @@ export function ProjectCard({ project }: { project: Project }) {
   }
 
   return (
-    <Dialog.Root>
-      <article className={styles.project}>
-        <Dialog.Trigger asChild>
-          <button
-            className={styles.card}
-            type="button"
-            aria-label={`Подробнее о проекте «${project.title}»`}
-            onPointerMove={tilt}
-            onPointerLeave={reset}
-            onClick={reset}
-          >
-            <span className={styles.stage} data-project={project.id}>
-              <m.span
-                className={styles.preview}
-                style={{ rotateX, rotateY }}
-                initial={{ y: "12%", scale: 0.92 }}
-                whileInView={{ y: 0, scale: 1 }}
-                viewport={{ amount: 0.2, once: true }}
-                transition={{ duration: 0.85 }}
-              >
-                <ProjectImage className={styles.screen} project={project} />
-              </m.span>
+    <article className={styles.project}>
+      <ProjectDialog project={project}>
+        <button
+          className={styles.card}
+          type="button"
+          aria-label={`Подробнее о проекте «${project.title}»`}
+          onPointerMove={tilt}
+          onPointerLeave={reset}
+          onClick={reset}
+        >
+          <span className={styles.stage} data-project={project.id} ref={revealOnScroll}>
+            <m.span className={styles.preview} style={{ rotateX, rotateY }}>
+              <ProjectImage className={styles.screen} project={project} />
+            </m.span>
+          </span>
+          <span className={styles.caption} ref={revealOnScroll}>
+            <span>
+              <span className={styles.title}>{project.title}</span>
+              <span className={styles.category}>{project.category}</span>
             </span>
-            <span className={styles.caption}>
-              <span>
-                <span className={styles.title}>{project.title}</span>
-                <span className={styles.category}>{project.category}</span>
-              </span>
-              <ArrowUpRight size={30} strokeWidth={1.5} aria-hidden />
-            </span>
-          </button>
-        </Dialog.Trigger>
-      </article>
-      <ProjectDetails project={project} />
-    </Dialog.Root>
+            <ArrowUpRight size={30} strokeWidth={1.5} aria-hidden />
+          </span>
+        </button>
+      </ProjectDialog>
+    </article>
   );
 }

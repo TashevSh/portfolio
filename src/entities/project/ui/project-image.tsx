@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/entities/project";
+import type { Project } from "../model/projects";
 
 type ProjectImageProps = {
   project: Project;
@@ -7,12 +7,14 @@ type ProjectImageProps = {
 };
 
 export function ProjectImage({ project, className }: ProjectImageProps) {
+  const { width, height } = project.imageSize ?? { width: 1600, height: 1000 };
+
   return (
-    <span className={`shine block ${className}`}>
+    <span className={`shine block ${className}`} data-portrait={height > width || undefined}>
       <Image
         src={`/projects/${project.id}.webp`}
-        width={1600}
-        height={1000}
+        width={width}
+        height={height}
         unoptimized
         alt={project.alt}
       />

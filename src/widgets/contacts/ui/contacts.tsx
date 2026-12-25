@@ -12,12 +12,12 @@ export function Contacts() {
       <Titanium variant="frame" className={styles.art} />
       <div className={`frame ${styles.inner}`}>
         <div className={styles.center}>
-          <h2 className="metal" id="contacts-title">Обсудим проект?</h2>
-          <div className={styles.email}>
+          <h2 className="metal" id="contacts-title" data-enter="heading">Обсудим проект?</h2>
+          <div className={styles.email} data-enter="content">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <CopyEmail />
           </div>
-          <div className={styles.links}>
+          <div className={styles.links} data-enter="content">
             <a href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
             <a href={profile.github} rel="noreferrer" target="_blank">
               <BrandIcon icon={siGithub} size={19} /> GitHub <ArrowUpRight size={16} aria-hidden />
@@ -32,7 +32,7 @@ export function Contacts() {
             </a>
           </div>
         </div>
-        <div className={styles.bottom}>
+        <div className={styles.bottom} data-enter="content">
           <span>© {profile.name}</span>
           <a href="#home">Наверх <ArrowUp size={17} aria-hidden /></a>
         </div>

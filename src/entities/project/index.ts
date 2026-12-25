@@ -1,1 +1,4 @@
-export { projects, type Project } from "./model/projects";
+export { featuredProjects, projects, type Project, type WebsiteProject } from "./model/projects";
+export { ProjectImage } from "./ui/project-image";
+export { ProjectDialog } from "./ui/project-dialog";
+export { ProjectLinks } from "./ui/project-links";

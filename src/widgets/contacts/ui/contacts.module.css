@@ -26,6 +26,7 @@
 .center h2 { font-size: clamp(48px, 6.65vw, 110px); line-height: 1.05; font-weight: 550; letter-spacing: -.068em; padding: .08em; }
 .email, .links, .links a, .bottom a { display: flex; align-items: center; justify-content: center; }
 .email {
+  --enter-delay: 80ms;
   margin-top: 28px;
   gap: 10px;
   font-size: clamp(20px, 2.05vw, 36px);
@@ -33,7 +34,7 @@
 }
 .email a { border-bottom: 1px solid var(--strong-line); }
 .email a:hover { border-color: currentColor; }
-.links { margin-top: 32px; flex-wrap: wrap; gap: 36px; font-size: clamp(15px, 1.2vw, 21px); }
+.links { --enter-delay: 150ms; margin-top: 32px; flex-wrap: wrap; gap: 36px; font-size: clamp(15px, 1.2vw, 21px); }
 .links a { white-space: nowrap; }
 .links a, .bottom a { position: relative; gap: 8px; }
 .links a::after, .bottom a::after {
