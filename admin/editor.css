@@ -404,6 +404,58 @@ h3 + .item {
   margin-top: 46px;
   border-radius: 10px;
 }
+.imagePosition {
+  margin-top: 20px;
+}
+.imagePosition legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-weight: 460;
+  color: #c0c0c9;
+}
+.imagePosition > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid #333339;
+  border-radius: 12px;
+}
+.imagePosition label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--gray);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.imagePosition input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: inherit;
+}
+.imagePosition label:hover {
+  background: var(--soft);
+  color: var(--white);
+}
+.imagePosition label:has(:checked) {
+  background: var(--white);
+  color: var(--bg);
+  font-weight: 550;
+}
+@media (max-width: 360px) {
+  .imagePosition svg {
+    display: none;
+  }
+}
 .line button {
   margin-top: 46px;
 }

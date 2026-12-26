@@ -24,6 +24,21 @@ test("accepts the whole current portfolio and independent project ordering", () 
   assert.deepEqual(validateContent(data), data);
 });
 
+test("chapter images accept independent left and right placements or no override", () => {
+  const data = structuredClone(defaults);
+  const chapters = data.studies.splay.chapters;
+  chapters[0].image!.side = "right";
+  chapters[1].image!.side = "left";
+  delete chapters[2].image!.side;
+  assert.deepEqual(validateContent(data), data);
+
+  for (const side of ["center", "auto", null, 1]) {
+    rejects((input) => {
+      Object.assign(input.studies.splay.chapters[0].image!, { side });
+    });
+  }
+});
+
 test("validates required fields and rejects unknown structure, long labels and raw markup", () => {
   rejects((data) => {
     data.home.navHome = "  ";

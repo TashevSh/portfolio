@@ -109,7 +109,12 @@ export function ProjectDetails({ project: initialProject }: { project: Project }
 
       <div className={styles.story} data-text-only={!slides.length || undefined}>
         {chapters.map(({ title, text, image }, chapterIndex) => (
-          <section key={image?.src ?? chapterIndex} className={styles.chapter} data-illustrated={image && true}>
+          <section
+            key={image?.src ?? chapterIndex}
+            id={`chapter-${chapterIndex + 1}`}
+            className={styles.chapter}
+            data-image-side={image && (image.side ?? (chapterIndex % 2 === 0 ? "left" : "right"))}
+          >
             <h2 data-enter="heading">{title}</h2>
             <p data-enter="content">{text}</p>
             {image && (
