@@ -1,8 +1,10 @@
 .catalog {
+  overflow-wrap: anywhere;
   padding-block: calc(var(--header-height) + clamp(48px, 5vw, 96px)) clamp(56px, 7vw, 108px);
 }
 .heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
@@ -16,6 +18,7 @@
 }
 .filters {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: clamp(20px, 2vw, 40px);
   font-size: clamp(15px, 1.18vw, 19px);
@@ -24,7 +27,8 @@
   position: relative;
   min-height: 44px;
   color: var(--subtle);
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   letter-spacing: -.025em;
   transition: color 180ms;
 }
@@ -190,7 +194,7 @@
 @media (max-width: 650px) {
   .catalog { padding-top: calc(var(--header-height) + 36px); }
   .heading { margin-bottom: 18px; }
-  .filters { gap: clamp(12px, 4vw, 24px); font-size: clamp(13px, 3.6vw, 16px); flex-wrap: wrap; }
+  .filters { gap: clamp(12px, 4vw, 24px); font-size: clamp(13px, 3.6vw, 16px); }
   .row { display: flex; flex-direction: column; gap: 16px; padding-block: 30px; --step: 0ms; }
   .media { width: 100%; margin-top: 5px; }
 }

@@ -2,16 +2,15 @@
 
 import { Check, Copy } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
-import { profile } from "@/entities/developer";
 
-export function CopyEmail() {
+export function CopyEmail({ email }: { email: string }) {
   const [status, setStatus] = useState("");
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      await navigator.clipboard.writeText(email);
       setStatus("Скопировано");
     } catch {
       setStatus("Скопируйте адрес вручную");

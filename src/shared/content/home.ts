@@ -1,4 +1,12 @@
-export const records = [
+type ExperienceRecord = {
+  organization: string;
+  period: string;
+  position: string;
+  highlights?: string[];
+  info?: string;
+};
+
+const records: ExperienceRecord[] = [
   {
     organization: "Intersoft Tech",
     period: "Январь 2025 — настоящее время",
@@ -26,3 +34,42 @@ export const records = [
     info: "Окончил курс веб-разработки.",
   },
 ];
+
+export const home = {
+  nameFirstLine: "Tashev",
+  nameSecondLine: "Shahzodbek",
+  role: "Full-stack Developer",
+  location: "Ташкент, Узбекистан",
+  projectCta: "Смотреть проекты",
+  featuredTitle: "Избранные проекты",
+  allProjectsCta: "Смотреть все",
+  aboutTitle: "Обо мне",
+  brief: "Я Шахзод, fullstack-разработчик с двухлетним коммерческим опытом.",
+  about: "Создаю и ускоряю веб-приложения и стриминговые платформы. Проектирую модульную архитектуру, разрабатываю интерфейсы и API, настраиваю деплой. В команде и самостоятельно довожу продукты от идеи до релиза.",
+  stackTitle: "Мой стек",
+  experienceFirstLine: "Опыт и",
+  experienceSecondLine: "образование",
+  downloadCv: "Скачать резюме",
+  contactsTitle: "Обсудим проект?",
+  email: "tashevshahzodbek@gmail.com",
+  phone: "+998 94 675 52 54",
+  github: "https://github.com/TashevSh",
+  backToTop: "Наверх",
+  navHome: "Главная",
+  navProjects: "Проекты",
+  navAbout: "Обо мне",
+  navExperience: "Опыт",
+  navContacts: "Контакты",
+  navCv: "Резюме",
+  catalogTitle: "Все проекты",
+  allFilter: "Все",
+  websiteFilter: "Сайты",
+  systemFilter: "Системы и приложения",
+  projectLink: "О проекте",
+  development: "О разработке",
+  myRole: "Моя роль",
+  projectStack: "Стек проекта",
+  nextProject: "Следующий проект",
+  visitSite: "Перейти на сайт",
+  records,
+};

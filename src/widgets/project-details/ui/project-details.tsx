@@ -1,10 +1,12 @@
+"use client";
+
 import { ArrowDown, ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ProjectDialog, ProjectImage, ProjectLinks, projects, type Project } from "@/entities/project";
-import { caseStudies, type CaseStudy } from "@/entities/project/model/case-studies";
+import { ProjectDialog, ProjectImage, ProjectLinks, type Project } from "@/entities/project";
 import { projectTools } from "@/entities/project/model/tools";
+import { useContent } from "@/shared/content/live";
 import { TechnologyLink } from "@/shared/ui/technology-link";
 import styles from "./project-details.module.css";
 
@@ -25,12 +27,14 @@ function Stack({ names }: { names: string[] }) {
   );
 }
 
-export function ProjectDetails({ project }: { project: Project }) {
-  const index = projects.indexOf(project);
+export function ProjectDetails({ project: initialProject }: { project: Project }) {
+  const { home, projects, studies } = useContent();
+  const index = projects.findIndex(({ id }) => id === initialProject.id);
+  const project = projects[index];
   const previous = projects.at(index - 1)!;
   const next = projects[(index + 1) % projects.length];
   const { title, id } = project;
-  const { intro, role, stack, chapters }: CaseStudy = caseStudies[id];
+  const { intro, role, stack, chapters } = studies[id];
   const slides = chapters.flatMap(({ image }) => image ?? []);
   const cover = (
     <span className={styles.cover} data-project={id} data-preview={project.preview}>
@@ -42,7 +46,7 @@ export function ProjectDetails({ project }: { project: Project }) {
     <article className={`frame ${styles.page}`}>
       <nav className={styles.browse} aria-label="Навигация по проектам">
         <Link href="/projects" className={styles.back} transitionTypes={["to-home"]}>
-          <ArrowLeft size={18} aria-hidden /> Все проекты
+          <ArrowLeft size={18} aria-hidden /> {home.catalogTitle}
         </Link>
         <div className={styles.pager}>
           <span>{number(index + 1)} <span>/</span> {number(projects.length)}</span>
@@ -56,7 +60,7 @@ export function ProjectDetails({ project }: { project: Project }) {
           </Link>
           <Link
             href={`/projects/${next.id}`}
-            aria-label={`Следующий проект — ${next.title}`}
+            aria-label={`${home.nextProject} — ${next.title}`}
             className="icon-control"
             transitionTypes={["to-projects"]}
           >
@@ -74,7 +78,7 @@ export function ProjectDetails({ project }: { project: Project }) {
           <p className={styles.intro}>{intro}</p>
           <div className={styles.actions}>
             <a href="#development">
-              О разработке
+              {home.development}
               <span className={styles.down} aria-hidden>
                 <ArrowDown size="1.2em" />
               </span>
@@ -94,18 +98,18 @@ export function ProjectDetails({ project }: { project: Project }) {
 
       <dl className={styles.facts} id="development">
         <div data-enter="content">
-          <dt>Моя роль</dt>
+          <dt>{home.myRole}</dt>
           <dd>{role}</dd>
         </div>
         <div>
-          <dt data-enter="content">Стек проекта</dt>
+          <dt data-enter="content">{home.projectStack}</dt>
           <dd><Stack names={stack} /></dd>
         </div>
       </dl>
 
       <div className={styles.story} data-text-only={!slides.length || undefined}>
-        {chapters.map(({ title, text, image }) => (
-          <section key={title} className={styles.chapter} data-illustrated={image && true}>
+        {chapters.map(({ title, text, image }, chapterIndex) => (
+          <section key={image?.src ?? chapterIndex} className={styles.chapter} data-illustrated={image && true}>
             <h2 data-enter="heading">{title}</h2>
             <p data-enter="content">{text}</p>
             {image && (
@@ -135,7 +139,7 @@ export function ProjectDetails({ project }: { project: Project }) {
       <Link href={`/projects/${next.id}`} className={styles.next} transitionTypes={["to-projects"]} data-enter="content">
         <ProjectImage className={styles.thumbnail} project={next} />
         <div>
-          <p>Следующий проект</p>
+          <p>{home.nextProject}</p>
           <h2>{next.title}</h2>
         </div>
         <ArrowRight aria-hidden />

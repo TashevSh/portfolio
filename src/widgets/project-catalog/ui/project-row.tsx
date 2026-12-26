@@ -4,16 +4,16 @@ import { ProjectDialog, ProjectImage, ProjectLinks, type Project } from "@/entit
 import { revealOnScroll } from "@/shared/lib/reveal-on-scroll";
 import styles from "./project-catalog.module.css";
 
-export function ProjectRow({ project }: { project: Project }) {
+export function ProjectRow({ project, label }: { project: Project; label: string }) {
   const href = `/projects/${project.id}`;
 
   return (
-    <article className={styles.row}>
+    <article className={styles.row} id={`card-${project.id}`}>
       <div className={styles.identity} ref={revealOnScroll}>
         <Link className={styles.details} href={href} transitionTypes={["to-projects"]}>
           <h2>{project.title}</h2>
           <p>{project.category}</p>
-          <span>О проекте <ArrowRight size={17} aria-hidden /></span>
+          <span>{label} <ArrowRight size={17} aria-hidden /></span>
         </Link>
       </div>
       <p className={styles.copy} ref={revealOnScroll}>

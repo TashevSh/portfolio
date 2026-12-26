@@ -189,6 +189,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects
-  .filter((project): project is Project & { featuredOrder: number } => project.featuredOrder !== undefined)
-  .sort((a, b) => a.featuredOrder - b.featuredOrder);
+export function getFeaturedProjects(list: Project[]) {
+  return list
+    .filter((project): project is Project & { featuredOrder: number } => project.featuredOrder !== undefined)
+    .sort((a, b) => a.featuredOrder - b.featuredOrder);
+}

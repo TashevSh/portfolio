@@ -5,22 +5,9 @@ import Link from "next/link";
 import { ViewTransition, useEffect, useRef, useState, type ComponentProps } from "react";
 import { profile } from "@/entities/developer";
 import { ThemeToggle } from "@/features/theme-toggle";
+import { useContent } from "@/shared/content/live";
 import { DownloadIcon } from "./download-icon";
 import styles from "./header.module.css";
-
-const homeLinks = [
-  ["#work", "Проекты"],
-  ["#about", "Обо мне"],
-  ["#experience", "Опыт"],
-  ["#contacts", "Контакты"],
-];
-
-const projectLinks = [
-  ["/", "Главная"],
-  ["/#about", "Обо мне"],
-  ["/#experience", "Опыт"],
-  ["#contacts", "Контакты"],
-];
 
 function HomeLink(props: ComponentProps<typeof Link>) {
   return <Link {...props} transitionTypes={["to-home"]} />;
@@ -35,7 +22,14 @@ export function Header({ page = "home" }: { page?: "home" | "projects" }) {
 }
 
 function Navigation({ page }: { page: "home" | "projects" }) {
-  const links = page === "home" ? homeLinks : projectLinks;
+  const { home } = useContent();
+  const prefix = page === "home" ? "" : "/";
+  const links = [
+    page === "home" ? ["#work", home.navProjects] : ["/", home.navHome],
+    [`${prefix}#about`, home.navAbout],
+    [`${prefix}#experience`, home.navExperience],
+    ["#contacts", home.navContacts],
+  ];
   const LogoLink = page === "home" ? "a" : HomeLink;
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -73,11 +67,11 @@ function Navigation({ page }: { page: "home" | "projects" }) {
   return (
     <header ref={header} className={styles.header} data-open={open || undefined}>
       <div className={`frame ${styles.inner}`}>
-        <LogoLink className={styles.mark} href={page === "home" ? "#home" : "/"} aria-label="Tashev Shahzodbek, на главную" onClick={() => setOpen(false)} />
+        <LogoLink className={styles.mark} href={page === "home" ? "#home" : "/"} aria-label={`${home.nameFirstLine} ${home.nameSecondLine}, на главную`} onClick={() => setOpen(false)} />
         <div className={styles.controls}>
           <ThemeToggle />
           <a href={profile.cv} className={styles.download} download onClick={() => setOpen(false)}>
-            Резюме <DownloadIcon />
+            {home.navCv} <DownloadIcon />
           </a>
           <button
             type="button"

@@ -2,19 +2,20 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { projects, type Project } from "@/entities/project";
+import type { Project } from "@/entities/project";
+import { useContent } from "@/shared/content/live";
 import { ProjectRow } from "./project-row";
 import styles from "./project-catalog.module.css";
 
 type Filter = "all" | Project["kind"];
 
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "Все" },
-  { id: "website", label: "Сайты" },
-  { id: "system", label: "Системы и приложения" },
-];
+const filters = [
+  { id: "all", label: "allFilter" },
+  { id: "website", label: "websiteFilter" },
+  { id: "system", label: "systemFilter" },
+] as const;
 
-function filterProjects(filter: Filter) {
+function filterProjects(projects: Project[], filter: Filter) {
   return filter === "all" ? projects : projects.filter((project) => project.kind === filter);
 }
 
@@ -39,12 +40,13 @@ function selectFilter(filter: Filter) {
 }
 
 function CatalogList({ active }: { active: Filter }) {
-  const visible = filterProjects(active);
+  const { home, projects } = useContent();
+  const visible = filterProjects(projects, active);
 
   return (
     <div className={`frame ${styles.catalog}`}>
       <div className={styles.heading}>
-        <h1 className={`section-title metal ${styles.title}`}>Все проекты</h1>
+        <h1 className={`section-title metal ${styles.title}`}>{home.catalogTitle}</h1>
         <div className={styles.filters} role="group" aria-label="Тип проекта">
           {filters.map(({ id, label }) => (
             <button
@@ -54,7 +56,7 @@ function CatalogList({ active }: { active: Filter }) {
               aria-controls="projects"
               onClick={() => selectFilter(id)}
             >
-              {label}<sup aria-hidden>{filterProjects(id).length}</sup>
+              {home[label]}<sup aria-hidden>{filterProjects(projects, id).length}</sup>
             </button>
           ))}
         </div>
@@ -62,7 +64,7 @@ function CatalogList({ active }: { active: Filter }) {
       <span className="sr-only" role="status">Показано проектов — {visible.length}</span>
       <ul id="projects" role="list" aria-label="Проекты" className={styles.list}>
         {visible.map((project) => (
-          <li key={project.id}><ProjectRow project={project} /></li>
+          <li key={project.id}><ProjectRow project={project} label={home.projectLink} /></li>
         ))}
       </ul>
     </div>
