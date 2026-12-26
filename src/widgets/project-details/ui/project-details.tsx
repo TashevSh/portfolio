@@ -1,0 +1,145 @@
+import { ArrowDown, ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { ProjectDialog, ProjectImage, ProjectLinks, projects, type Project } from "@/entities/project";
+import { caseStudies, type CaseStudy } from "@/entities/project/model/case-studies";
+import { projectTools } from "@/entities/project/model/tools";
+import { TechnologyLink } from "@/shared/ui/technology-link";
+import styles from "./project-details.module.css";
+
+const number = (value: number) => String(value).padStart(2, "0");
+
+function Stack({ names }: { names: string[] }) {
+  return (
+    <ul className={styles.stack}>
+      {names.map((name, index) => {
+        const tool = projectTools.get(name);
+        return (
+          <li key={name} data-enter="content" style={{ "--enter-delay": `${index * 24}ms` } as CSSProperties}>
+            {tool ? <TechnologyLink tool={tool} /> : name}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function ProjectDetails({ project }: { project: Project }) {
+  const index = projects.indexOf(project);
+  const previous = projects.at(index - 1)!;
+  const next = projects[(index + 1) % projects.length];
+  const { title, id } = project;
+  const { intro, role, stack, chapters }: CaseStudy = caseStudies[id];
+  const slides = chapters.flatMap(({ image }) => image ?? []);
+  const cover = (
+    <span className={styles.cover} data-project={id} data-preview={project.preview}>
+      <ProjectImage className={styles.artwork} project={project} eager />
+    </span>
+  );
+
+  return (
+    <article className={`frame ${styles.page}`}>
+      <nav className={styles.browse} aria-label="Навигация по проектам">
+        <Link href="/projects" className={styles.back} transitionTypes={["to-home"]}>
+          <ArrowLeft size={18} aria-hidden /> Все проекты
+        </Link>
+        <div className={styles.pager}>
+          <span>{number(index + 1)} <span>/</span> {number(projects.length)}</span>
+          <Link
+            href={`/projects/${previous.id}`}
+            aria-label={`Предыдущий проект — ${previous.title}`}
+            className="icon-control"
+            transitionTypes={["to-home"]}
+          >
+            <ArrowLeft size={19} aria-hidden />
+          </Link>
+          <Link
+            href={`/projects/${next.id}`}
+            aria-label={`Следующий проект — ${next.title}`}
+            className="icon-control"
+            transitionTypes={["to-projects"]}
+          >
+            <ArrowRight size={19} aria-hidden />
+          </Link>
+        </div>
+      </nav>
+
+      <div className={styles.hero}>
+        <div className={styles.summary}>
+          <p className={styles.category}>{project.category}</p>
+          <h1 className={`metal section-title ${styles.title}`} data-long={title.length > 12 || undefined}>
+            {title}
+          </h1>
+          <p className={styles.intro}>{intro}</p>
+          <div className={styles.actions}>
+            <a href="#development">
+              О разработке
+              <span className={styles.down} aria-hidden>
+                <ArrowDown size="1.2em" />
+              </span>
+            </a>
+            <ProjectLinks project={project} className={styles.visit} buttons />
+          </div>
+        </div>
+        {slides.length ? (
+          <ProjectDialog project={project} slides={slides}>
+            <button type="button" className={styles.open} aria-label={`Открыть галерею проекта «${title}»`}>
+              {cover}
+              <span className={styles.zoom}><Maximize2 size={18} aria-hidden /></span>
+            </button>
+          </ProjectDialog>
+        ) : cover}
+      </div>
+
+      <dl className={styles.facts} id="development">
+        <div data-enter="content">
+          <dt>Моя роль</dt>
+          <dd>{role}</dd>
+        </div>
+        <div>
+          <dt data-enter="content">Стек проекта</dt>
+          <dd><Stack names={stack} /></dd>
+        </div>
+      </dl>
+
+      <div className={styles.story} data-text-only={!slides.length || undefined}>
+        {chapters.map(({ title, text, image }) => (
+          <section key={title} className={styles.chapter} data-illustrated={image && true}>
+            <h2 data-enter="heading">{title}</h2>
+            <p data-enter="content">{text}</p>
+            {image && (
+              <figure data-enter="preview">
+                <ProjectDialog project={project} slides={slides} initialSlide={slides.indexOf(image) + 1}>
+                  <button
+                    type="button"
+                    className={`shine ${styles.shot}`}
+                    aria-label={`Увеличить изображение «${image.alt}»`}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.width ?? 1600}
+                      height={image.height ?? 1000}
+                      unoptimized
+                    />
+                    <span className={styles.zoom}><Maximize2 size={18} aria-hidden /></span>
+                  </button>
+                </ProjectDialog>
+              </figure>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <Link href={`/projects/${next.id}`} className={styles.next} transitionTypes={["to-projects"]} data-enter="content">
+        <ProjectImage className={styles.thumbnail} project={next} />
+        <div>
+          <p>Следующий проект</p>
+          <h2>{next.title}</h2>
+        </div>
+        <ArrowRight aria-hidden />
+      </Link>
+    </article>
+  );
+}

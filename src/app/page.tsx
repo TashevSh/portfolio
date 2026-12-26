@@ -4,7 +4,7 @@ import { Experience } from "@/widgets/experience";
 import { Header } from "@/widgets/header";
 import { Hero } from "@/widgets/hero";
 import { SelectedWork } from "@/widgets/selected-work";
-import { HomeReveals } from "./home-reveals";
+import { PageReveals } from "./page-reveals";
 
 export default function Home() {
   return (
@@ -18,7 +18,7 @@ export default function Home() {
         <Experience />
       </main>
       <Contacts />
-      <HomeReveals />
+      <PageReveals />
     </>
   );
 }

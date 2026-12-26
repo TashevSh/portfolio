@@ -1,27 +1,30 @@
+import type { ProjectId } from "./case-studies";
+
 type ProjectLink = {
   href: string;
   label: string;
+  buttonLabel?: string;
 };
 
 type ProjectInfo = {
-  id: string;
+  id: ProjectId;
+  featuredOrder?: number;
   title: string;
   category: string;
   description: string;
   alt: string;
+  preview?: "logo" | "screenshot" | "portrait";
   imageSize?: { width: number; height: number };
 };
 
 export type WebsiteProject = ProjectInfo & {
   kind: "website";
-  featuredOrder?: number;
   detail: string;
   links?: [ProjectLink, ...ProjectLink[]];
 };
 
 type SystemProject = ProjectInfo & {
   kind: "system";
-  preview: "logo" | "screenshot" | "portrait";
   links?: ProjectLink[];
 };
 
@@ -38,29 +41,30 @@ export const projects: Project[] = [
     description: "Участвовал в разработке стриминговой платформы Splay. Самостоятельно спроектировал и запустил приложение для Smart TV на React. Разработал лендинг и сейчас поддерживаю весь фронтенд платформы.",
     detail: "Прямые эфиры Splay смотрят более 8 000 человек, а приложение скачали свыше 100 000 раз.",
     links: [
-      { href: "https://landing.splay.uz/ru", label: "Открыть лендинг" },
-      { href: "https://splay.uz/", label: "Открыть основной сайт" },
+      { href: "https://landing.splay.uz/ru", label: "Открыть лендинг", buttonLabel: "Лендинг" },
+      { href: "https://splay.uz/", label: "Открыть основной сайт", buttonLabel: "Основной сайт" },
     ],
   },
   {
     id: "govorit-tashkent",
     kind: "system",
+    featuredOrder: 5,
     preview: "logo",
     title: "Govorit Tashkent",
-    category: "Система для персонала",
+    category: "Fullstack · Система для гидов",
     alt: "Логотип «Говорит Ташкент» на оранжевом фоне",
-    links: [{ href: "https://www.govorit-tashkent.uz/", label: "Сайт проекта" }],
-    description: "С нуля разработал внутреннюю систему для персонала Govorit Tashkent. Спроектировал базу данных, реализовал серверную логику и создал интерфейс для сотрудников. Взял на себя и задачи DevOps — настроил сервер и развернул на нём приложение.",
+    description: "Разработал внутреннюю систему для гидов и администраторов Govorit Tashkent. Объединил в ней расписание прогулок, расчёт выплат и учёт продаж. Спроектировал базу данных и API, создал интерфейс для сотрудников, настроил сервер и развернул приложение.",
   },
   {
     id: "iccu",
     kind: "website",
+    preview: "logo",
     featuredOrder: 2,
     title: "Центр исламской цивилизации",
-    category: "Сайт и музейные инсталляции",
+    category: "Fullstack · Портал и музейные инсталляции",
     alt: "Золотая эмблема Центра исламской цивилизации на тёмно-зелёном фоне с орнаментом",
-    description: "Переработал интерфейс официального сайта и оптимизировал его для поисковых систем. За одну неделю на сайт зашли более 100 000 человек.",
-    detail: "Для выставочных залов разрабатываю интерактивные экраны, на которых посетители знакомятся с историей и трудами учёных.",
+    description: "Переработал интерфейс портала на Next.js и оптимизировал его для поисковых систем. За одну неделю сайт посетили более 100 000 человек.",
+    detail: "На Django разработал API каталога рукописей и инструменты для редакторов. Для музея создаю интерактивные экраны с биографиями учёных.",
     links: [{ href: "https://iccu.uz/ru", label: "Открыть сайт" }],
   },
   {
@@ -68,25 +72,26 @@ export const projects: Project[] = [
     kind: "website",
     featuredOrder: 3,
     title: "Neovex",
-    category: "Интерактивный сайт IT-студии",
+    category: "Интерактивная главная страница IT-студии",
     alt: "Подмигивающий робот-гид на главной странице Neovex",
-    description: "На главной странице прокрутка управляет анимацией робота-гида. Презентация показывает, как он строит маршрут по музею и отвечает на вопросы посетителей.",
-    detail: "В портфолио студии можно посмотреть видео и презентации других разработок, от синхронного переводчика до виртуальной примерочной.",
+    description: "Разработал главную страницу Neovex с анимированным роботом-гидом.",
+    detail: "Связал движение робота, смену сцен и появление текста с прокруткой страницы. Посетитель сам задаёт темп презентации и может вернуться к любому моменту.",
     links: [{ href: "https://neovex.uz/", label: "Открыть сайт" }],
   },
   {
     id: "ark",
     kind: "system",
+    featuredOrder: 4,
     preview: "logo",
     title: "ARK",
-    category: "Библиотечный модуль",
+    category: "Fullstack · Библиотечный модуль",
     alt: "Белый логотип ARK на синем фоне",
     description: "В библиотечном модуле ARK разработал интерфейс и серверную часть бронирования мест. Читатель выбирает место на плане зала, а сервер проверяет, свободно ли оно в указанное время. Подключил электронный каталог Koha.",
   },
   {
     id: "stv",
     kind: "website",
-    featuredOrder: 6,
+    featuredOrder: 8,
     title: "STV",
     category: "Новости и городской гид",
     alt: "Главная страница STV с заголовком «Самарканд — сердце Востока» и фотогалереей",
@@ -97,7 +102,7 @@ export const projects: Project[] = [
   {
     id: "elite-level",
     kind: "website",
-    featuredOrder: 5,
+    featuredOrder: 7,
     title: "Elite Level Renovation",
     category: "Ремонт и отделка в ОАЭ",
     alt: "Современная вилла с бассейном на главной странице Elite Level",
@@ -108,7 +113,7 @@ export const projects: Project[] = [
   {
     id: "hdmg",
     kind: "website",
-    featuredOrder: 4,
+    featuredOrder: 6,
     title: "HD Magazine",
     category: "Онлайн-журнал Humo Documentary",
     alt: "Главная страница HD Magazine с фотографией горной дороги в посёлке Мачай",
@@ -124,6 +129,7 @@ export const projects: Project[] = [
     alt: "Мечеть с голубыми куполами на главной странице комплекса Имама аль-Бухари",
     description: "Разработал сайт с медиатекой на русском, узбекском и английском языках.",
     detail: "Создал собственную CMS на Django, где редакторы публикуют статьи и новости, управляют переводами и загружают фотографии и видео.",
+    links: [{ href: "https://albukhari.devr.uz/ru", label: "Открыть сайт" }],
   },
   {
     id: "kmax-tv",
@@ -184,8 +190,5 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects
-  .filter(
-    (project): project is WebsiteProject & { featuredOrder: number } =>
-      project.kind === "website" && project.featuredOrder !== undefined,
-  )
+  .filter((project): project is Project & { featuredOrder: number } => project.featuredOrder !== undefined)
   .sort((a, b) => a.featuredOrder - b.featuredOrder);
