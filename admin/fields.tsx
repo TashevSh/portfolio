@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Plus, Star, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowLeftRight, ArrowUp, PanelLeft, PanelRight, Plus, Star, Trash2, X } from "lucide-react";
 import type { Content } from "../src/shared/content/model";
 import { getFeaturedProjects, type Project } from "../src/entities/project/model/projects";
 
@@ -321,7 +321,19 @@ export function PageFields({ data, edit, group }: Props & { group: string }) {
   );
 }
 
-export function ProjectFields({ data, edit, index, details }: Props & { index: number; details: boolean }) {
+const imagePositions = [
+  { side: "auto", label: "Авто", Icon: ArrowLeftRight },
+  { side: "left", label: "Слева", Icon: PanelLeft },
+  { side: "right", label: "Справа", Icon: PanelRight },
+] as const;
+
+type ProjectFieldsProps = Props & {
+  index: number;
+  details: boolean;
+  previewChapter: (index: number) => void;
+};
+
+export function ProjectFields({ data, edit, index, details, previewChapter }: ProjectFieldsProps) {
   const item = data.projects[index];
   const study = data.studies[item.id];
   const card = (fn: (p: Project) => void) => edit((d) => fn(d.projects[index]));
@@ -431,16 +443,43 @@ export function ProjectFields({ data, edit, index, details }: Props & { index: n
             change={(v) => page((s) => (s.chapters[i].text = v))}
           />
           {chapter.image && (
-            <div className="caption">
-              <img loading="lazy" width="110" height="72" src={chapter.image.src} alt="" />
-              <Field
-                label="Описание изображения"
-                limit={500}
-                lines={2}
-                value={chapter.image.alt}
-                change={(v) => page((s) => (s.chapters[i].image!.alt = v))}
-              />
-            </div>
+            <>
+              <div className="caption">
+                <img loading="lazy" width="110" height="72" src={chapter.image.src} alt="" />
+                <Field
+                  label="Описание изображения"
+                  limit={500}
+                  lines={2}
+                  value={chapter.image.alt}
+                  change={(v) => page((s) => (s.chapters[i].image!.alt = v))}
+                />
+              </div>
+              <fieldset className="imagePosition">
+                <legend>Положение изображения на компьютере</legend>
+                <div>
+                  {imagePositions.map(({ side, label, Icon }) => (
+                    <label key={side}>
+                      <input
+                        type="radio"
+                        name={`image-side-${i}`}
+                        value={side}
+                        checked={(chapter.image?.side ?? "auto") === side}
+                        onChange={() => {
+                          page((s) => {
+                            const image = s.chapters[i].image!;
+                            if (side === "auto") delete image.side;
+                            else image.side = side;
+                          });
+                          previewChapter(i);
+                        }}
+                      />
+                      <Icon size={17} aria-hidden />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </>
           )}
         </section>
       ))}

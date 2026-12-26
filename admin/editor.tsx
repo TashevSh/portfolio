@@ -54,6 +54,7 @@ function Preview({
   const [width, setWidth] = useState(0);
   const viewport = mobile ? 390 : 1250;
   const scale = Math.min(1, width / viewport);
+  const visible = width > 0;
   useEffect(() => {
     const measure = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     measure.observe(container.current!);
@@ -76,19 +77,22 @@ function Preview({
     return () => window.removeEventListener("message", receive);
   }, [data]);
   useEffect(() => {
+    if (!visible) return;
     const f = frame.current!;
     function scroll() {
       const doc = f.contentDocument;
       const target = anchor ? doc?.getElementById(anchor) : null;
       const view = f.contentWindow;
       if (!view || !doc) return;
-      const top = target ? target.getBoundingClientRect().top + view.scrollY : 0;
+      const offset =
+        target && anchor.startsWith("chapter-") ? Math.max(0, (view.innerHeight - target.offsetHeight) / 2) : 0;
+      const top = target ? target.getBoundingClientRect().top + view.scrollY - offset : 0;
       view.scrollTo({ top, behavior: "instant" });
     }
     f.addEventListener("load", scroll);
     scroll();
     return () => f.removeEventListener("load", scroll);
-  }, [anchor, path, mobile]);
+  }, [anchor, path, mobile, visible]);
   const height = mobile ? 800 : 980;
   return (
     <div className="preview">
@@ -139,6 +143,7 @@ function Editor({ initial }: { initial: Version }) {
   const [data, setData] = useState(initial.content);
   const [page, setPage] = useState("hero");
   const [details, setDetails] = useState(false);
+  const [chapterAnchor, setChapterAnchor] = useState("");
   const [query, setQuery] = useState("");
   const [drawer, setDrawer] = useState(false);
   const [preview, setPreview] = useState(false);
@@ -155,7 +160,7 @@ function Editor({ initial }: { initial: Version }) {
         : page === "catalog" || project
           ? "/projects"
           : "/";
-  const anchor = project && !details ? "card-" + project.id : groups[page]?.anchor || "";
+  const anchor = project ? (details ? chapterAnchor : "card-" + project.id) : groups[page].anchor;
   const title = project ? project.title : groups[page].title;
   const edit: Edit = (change) => {
     setMessage("");
@@ -168,6 +173,7 @@ function Editor({ initial }: { initial: Version }) {
   function choose(key: string) {
     setPage(key);
     setDetails(false);
+    setChapterAnchor("");
     setDrawer(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -324,7 +330,13 @@ function Editor({ initial }: { initial: Version }) {
             )}
             <fieldset disabled={busy} key={page}>
               {project ? (
-                <ProjectFields data={data} edit={edit} index={index} details={details} />
+                <ProjectFields
+                  data={data}
+                  edit={edit}
+                  index={index}
+                  details={details}
+                  previewChapter={(i) => setChapterAnchor(`chapter-${i + 1}`)}
+                />
               ) : (
                 <PageFields data={data} edit={edit} group={page} />
               )}

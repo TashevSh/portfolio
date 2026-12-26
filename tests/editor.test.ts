@@ -39,6 +39,7 @@ test("only a signed-in editor can publish, stale edits cannot replace the public
   content.home.brief = "Тестовое вступление";
   content.projects[0].description = "Тестовая карточка";
   content.studies.splay.intro = "Тестовый проект";
+  content.studies.splay.chapters[1].image.side = "left";
   const saved = await admin("/content", JSON.stringify(initial));
   assert.equal(saved.status, 200);
   assert.deepEqual(await saved.json(), { revision: 1, content });

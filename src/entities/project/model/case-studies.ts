@@ -1,7 +1,7 @@
 type Chapter = {
   title: string;
   text: string;
-  image?: { src: string; alt: string; width?: number; height?: number };
+  image?: { src: string; alt: string; width?: number; height?: number; side?: "left" | "right" };
 };
 
 export type CaseStudy = {

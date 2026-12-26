@@ -122,7 +122,7 @@ const study = z.strictObject({
         text,
         image: size
           .partial()
-          .extend({ src: line(256), alt: line(500) })
+          .extend({ src: line(256), alt: line(500), side: z.enum(["left", "right"]).optional() })
           .optional(),
       }),
     )
@@ -141,6 +141,7 @@ function invalidField(path: PropertyKey[]) {
   if (path.includes("github")) return "Укажите ссылку на профиль https://github.com/.";
   if (path.includes("href")) return "Ссылка на проект должна начинаться с https://.";
   if (path.includes("stack")) return "Укажите от 1 до 30 технологий без повторений.";
+  if (path.includes("side")) return "Проверьте положение изображения в разделе проекта.";
   if (path[0] === "home") return "Проверьте заполнение полей главной страницы.";
   if (path[0] === "projects") return "Проверьте заполнение карточек проектов.";
   if (path[0] === "studies") return "Проверьте заполнение страниц проектов.";
@@ -156,7 +157,7 @@ export function validateContent(input: unknown): Content {
     throw new Error("Места в избранных проектах не должны повторяться.");
   }
 
-  // Routes and images are fixed by the static build. Their order and captions can change.
+  // Routes and images are fixed by the static build. Their order, captions and placement can change.
   for (const original of defaults.projects) {
     const item = projects.find((entry) => entry.id === original.id);
     if (
