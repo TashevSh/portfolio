@@ -1,0 +1,8 @@
+name = "portfolio"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-24"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "portfolio-content"
+database_id = "ad8dc602-177e-4776-8acf-cdbf86c38f1b"

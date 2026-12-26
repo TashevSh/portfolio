@@ -4,6 +4,7 @@
   --body: clamp(17px, 1.32vw, 22px);
   --body-color: color-mix(in srgb, var(--foreground) 45%, var(--subtle));
   --ease: cubic-bezier(.2,.75,.2,1);
+  overflow-wrap: anywhere;
   padding-top: calc(var(--header-height) + clamp(32px, 3vw, 64px));
 }
 .browse, .back, .pager, .stack, .actions, .visit, .actions a, .next {
@@ -12,11 +13,12 @@
 }
 .browse {
   justify-content: space-between;
+  gap: 12px;
   font-size: clamp(14px, 1.08vw, 17px);
   margin-bottom: clamp(28px, 2.8vw, 54px);
 }
 .back { gap: 10px; min-height: 44px; }
-.pager { gap: 10px; }
+.pager { gap: 10px; flex: none; }
 .pager > span { margin-right: 12px; font-variant-numeric: tabular-nums; }
 .pager span span { margin-inline: 6px; color: var(--subtle); }
 .hero, .facts, .chapter {
@@ -39,7 +41,6 @@
   line-height: .99;
   padding: .09em .065em .16em 0;
   margin: 8px 0 10px;
-  overflow-wrap: anywhere;
 }
 .title[data-long] { font-size: clamp(42px, 4.65vw, 84px); line-height: 1.04; }
 .intro, .chapter p { color: var(--body-color); font-size: var(--body); line-height: 1.56; text-wrap: pretty; }
@@ -58,7 +59,9 @@
   gap: .65em;
   padding-inline: 1.4em;
   min-height: clamp(48px, 3.8vw, 64px);
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+  padding-block: .55em;
   outline-color: var(--foreground);
 }
 .actions > a {

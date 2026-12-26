@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useContent } from "@/shared/content/live";
 import type { Project } from "../model/projects";
 
 type ProjectLinksProps = {
@@ -8,12 +11,13 @@ type ProjectLinksProps = {
 };
 
 export function ProjectLinks({ project, className, buttons }: ProjectLinksProps) {
+  const { home } = useContent();
   if (!project.links?.length) return null;
 
   return (
     <div className={className}>
-      {project.links.map(({ href, label, buttonLabel = "Перейти на сайт" }) => {
-        const text = buttons ? buttonLabel : label;
+      {project.links.map(({ href, label, buttonLabel }) => {
+        const text = buttons ? buttonLabel || home.visitSite : label;
         return (
           <a
             key={href}

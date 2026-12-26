@@ -4,7 +4,7 @@ import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import styles from "./hero.module.css";
 
-export function HeroIntro({ children }: { children: ReactNode }) {
+export function HeroIntro({ lines, children }: { lines: [string, string]; children: ReactNode }) {
   return (
     <m.div
       className={styles.intro}
@@ -13,8 +13,8 @@ export function HeroIntro({ children }: { children: ReactNode }) {
       variants={{ visible: { transition: { staggerChildren: 0.11 } } }}
     >
       <h1 className={styles.name}>
-        {["Tashev", "Shahzodbek"].map((line) => (
-          <span key={line} className={styles.line}>
+        {lines.map((line, index) => (
+          <span key={index} className={styles.line}>
             <m.span
               className="metal block w-fit"
               variants={{ enter: { y: "105%" }, visible: { y: 0 } }}

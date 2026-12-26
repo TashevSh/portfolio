@@ -7,7 +7,7 @@ const formatter = new Intl.DateTimeFormat("ru-RU", {
   timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit",
 });
 
-export function Location() {
+export function Location({ label }: { label: string }) {
   const [clock, setClock] = useState("");
   useEffect(() => {
     const update = () => setClock(formatter.format(new Date()));
@@ -19,7 +19,7 @@ export function Location() {
   return (
     <div className="flex items-center gap-2.5 text-sm tracking-[-0.015em] text-muted-foreground">
       <MapPin size={16} strokeWidth={1.65} aria-hidden />
-      Ташкент, Узбекистан
+      {label}
       <span aria-hidden className="mx-1 h-3.5 w-px bg-border" />
       <time className="tabular-nums">{clock}</time>
     </div>

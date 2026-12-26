@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { AnimationProvider } from "./providers/animation-provider";
 import { SmoothScroll } from "./providers/smooth-scroll";
+import { ContentProvider } from "@/shared/content/live";
 import "@fontsource-variable/inter";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <AnimationProvider>
             <SmoothScroll />
-            {children}
+            <ContentProvider>{children}</ContentProvider>
           </AnimationProvider>
         </ThemeProvider>
       </body>

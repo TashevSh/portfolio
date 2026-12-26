@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - name: Build and check TypeScript
         run: npm run build
       - name: Verify Pages export
@@ -32,3 +33,6 @@ jobs:
           test -s out/projects.html
           test -s out/404.html
           test -s out/icon
+          test -s out/admin/editor.js
+          test -s out/admin/editor.css
+          test -s out/_routes.json

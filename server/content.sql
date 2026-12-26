@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS publication (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  revision INTEGER NOT NULL DEFAULT 0,
+  body TEXT
+);
+INSERT OR IGNORE INTO publication (id) VALUES (1);
