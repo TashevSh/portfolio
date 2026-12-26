@@ -1,4 +1,4 @@
-import styles from "./tech-stack.module.css";
+import styles from "./technology-link.module.css";
 
 // The two shapes from Simple Icons use separate colors on hover and focus.
 export function PythonIcon() {

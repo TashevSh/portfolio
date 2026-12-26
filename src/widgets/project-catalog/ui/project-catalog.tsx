@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { projects, type Project } from "@/entities/project";
 import { ProjectRow } from "./project-row";
 import styles from "./project-catalog.module.css";
@@ -18,7 +19,26 @@ function filterProjects(filter: Filter) {
 }
 
 export function ProjectCatalog() {
-  const [active, setActive] = useState<Filter>("all");
+  return (
+    <Suspense fallback={<CatalogList active="all" />}>
+      <FilteredCatalog />
+    </Suspense>
+  );
+}
+
+function FilteredCatalog() {
+  const type = useSearchParams().get("type");
+  return <CatalogList active={filters.find(({ id }) => id === type)?.id ?? "all"} />;
+}
+
+function selectFilter(filter: Filter) {
+  const url = new URL(window.location.href);
+  if (filter === "all") url.searchParams.delete("type");
+  else url.searchParams.set("type", filter);
+  window.history.replaceState(null, "", url);
+}
+
+function CatalogList({ active }: { active: Filter }) {
   const visible = filterProjects(active);
 
   return (
@@ -32,7 +52,7 @@ export function ProjectCatalog() {
               type="button"
               aria-pressed={active === id}
               aria-controls="projects"
-              onClick={() => setActive(id)}
+              onClick={() => selectFilter(id)}
             >
               {label}<sup aria-hidden>{filterProjects(id).length}</sup>
             </button>

@@ -64,6 +64,8 @@
   perspective: 1200px;
 }
 .stage[data-project="splay"] { --light: #b86949; --shade: #48241b; }
+.stage[data-project="govorit-tashkent"] { --light: #ffc18e; --shade: #873814; }
+.stage[data-project="ark"] { --light: #a3b8ff; --shade: #202c67; }
 .stage[data-project="iccu"] { --light: #8aa8a0; --shade: #21392f; }
 .stage[data-project="stv"] { --light: #a2b5cf; --shade: #414e66; }
 .stage[data-project="hdmg"] { --light: #b9b0a1; --shade: #514d46; }

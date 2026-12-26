@@ -1,30 +1,36 @@
-import { Maximize2 } from "lucide-react";
+import { ArrowRight, Maximize2 } from "lucide-react";
+import Link from "next/link";
 import { ProjectDialog, ProjectImage, ProjectLinks, type Project } from "@/entities/project";
 import { revealOnScroll } from "@/shared/lib/reveal-on-scroll";
 import styles from "./project-catalog.module.css";
 
 export function ProjectRow({ project }: { project: Project }) {
+  const href = `/projects/${project.id}`;
+
   return (
     <article className={styles.row}>
       <div className={styles.identity} ref={revealOnScroll}>
-        <h2>{project.title}</h2>
-        <p>{project.category}</p>
+        <Link className={styles.details} href={href} transitionTypes={["to-projects"]}>
+          <h2>{project.title}</h2>
+          <p>{project.category}</p>
+          <span>О проекте <ArrowRight size={17} aria-hidden /></span>
+        </Link>
       </div>
       <p className={styles.copy} ref={revealOnScroll}>
         {project.description}
         {project.kind === "website" && ` ${project.detail}`}
       </p>
       <div className={styles.media} ref={revealOnScroll}>
-        <ProjectDialog project={project} previewOnly>
-          <button
-            type="button"
-            className={styles.preview}
-            aria-label={`Увеличить превью «${project.title}»`}
-          >
+        <div className={styles.preview}>
+          <Link href={href} transitionTypes={["to-projects"]} tabIndex={-1} aria-label={project.title}>
             <ProjectImage project={project} className={styles.image} />
-            <span className={styles.expand}><Maximize2 size={16} aria-hidden /></span>
-          </button>
-        </ProjectDialog>
+          </Link>
+          <ProjectDialog project={project}>
+            <button type="button" className={styles.expand} aria-label={`Увеличить превью «${project.title}»`}>
+              <Maximize2 size={16} aria-hidden />
+            </button>
+          </ProjectDialog>
+        </div>
         <ProjectLinks project={project} className={styles.links} />
       </div>
     </article>

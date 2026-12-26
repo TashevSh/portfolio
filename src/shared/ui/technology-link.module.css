@@ -1,0 +1,47 @@
+.link {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: color 220ms ease;
+}
+.link > * {
+  width: var(--icon-size, 32px);
+  height: var(--icon-size, 32px);
+  color: var(--foreground);
+  transition: color 220ms ease, background-color 220ms ease, box-shadow 220ms ease,
+              filter 220ms ease, transform 320ms cubic-bezier(.16,.8,.24,1);
+}
+.link:is(:hover, :focus-visible) { color: color-mix(in srgb, var(--brand) 48%, var(--foreground)); }
+.link:is(:hover, :focus-visible) > * { color: var(--brand); }
+.pythonYellow {
+  color: var(--foreground);
+  transition: color 220ms ease;
+}
+.link:is(:hover, :focus-visible) .pythonYellow { color: #ffd43b; }
+.link[data-brand="nextdotjs"] svg { border-radius: 50%; }
+.link[data-brand="nextdotjs"]:is(:hover, :focus-visible) svg {
+  background-color: white;
+  box-shadow: 0 0 0 1.5px white;
+}
+.link:is([data-brand="nextdotjs"], [data-brand="express"]):is(:hover, :focus-visible) { color: var(--foreground); }
+.link .docker {
+  width: calc(var(--icon-size, 32px) * 1.25);
+  background: currentColor;
+  mask: url("/stack/docker.svg") center / contain no-repeat;
+}
+.link .express {
+  width: calc(var(--icon-size, 32px) * 1.125);
+  background: currentColor;
+  mask: url("/stack/express.svg") center / contain no-repeat;
+}
+:global(.dark) .link:is(:hover, :focus-visible) .express { color: white; }
+:global(.dark) .link[data-brand="django"] svg { --brand: var(--color-emerald-400); }
+.zustand {
+  background: url("/stack/zustand.png") center / contain no-repeat;
+  filter: grayscale(1);
+}
+:global(.dark) .zustand { filter: grayscale(1) brightness(2); }
+.link:is(:hover, :focus-visible) .zustand { filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .link:is(:hover, :focus-visible) > * { transform: translateY(-15%) scale(1.1); }
+}
