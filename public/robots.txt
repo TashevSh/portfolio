@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /admin
 Disallow: /api/content
+
+Sitemap: https://tashev.uz/sitemap.xml

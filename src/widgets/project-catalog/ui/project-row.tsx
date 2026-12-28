@@ -4,7 +4,9 @@ import { ProjectDialog, ProjectImage, ProjectLinks, type Project } from "@/entit
 import { revealOnScroll } from "@/shared/lib/reveal-on-scroll";
 import styles from "./project-catalog.module.css";
 
-export function ProjectRow({ project, label }: { project: Project; label: string }) {
+type ProjectRowProps = { project: Project; label: string; eager: boolean };
+
+export function ProjectRow({ project, label, eager }: ProjectRowProps) {
   const href = `/projects/${project.id}`;
 
   return (
@@ -23,7 +25,12 @@ export function ProjectRow({ project, label }: { project: Project; label: string
       <div className={styles.media} ref={revealOnScroll}>
         <div className={styles.preview}>
           <Link href={href} transitionTypes={["to-projects"]} tabIndex={-1} aria-label={project.title}>
-            <ProjectImage project={project} className={styles.image} />
+            <ProjectImage
+              project={project}
+              eager={eager}
+              className={styles.image}
+              sizes="(max-width: 650px) 90vw, (max-width: 1000px) 30vw, min(22vw, 380px)"
+            />
           </Link>
           <ProjectDialog project={project}>
             <button type="button" className={styles.expand} aria-label={`Увеличить превью «${project.title}»`}>

@@ -1,6 +1,9 @@
 /icon
   Content-Type: image/png
 
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /admin
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: private, no-store

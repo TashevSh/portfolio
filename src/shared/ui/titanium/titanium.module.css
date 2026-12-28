@@ -5,7 +5,19 @@
   filter: var(--art-filter);
 }
 .art canvas { position: absolute; inset: 0; height: 100%; width: 100%; }
-.art canvas:not([hidden]) + img { visibility: hidden; }
+/* The decorative fallback follows the same normalized coordinates as WebGL. */
+.poster {
+  position: absolute;
+  inset: 0;
+  background-image: var(--original);
+  background-size: 100% 100%;
+}
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  .poster[data-optimized] {
+    background-image: image-set(var(--avif) type("image/avif"), var(--original) type("image/webp"));
+  }
+}
+.art canvas:not([hidden]) + .poster { visibility: hidden; }
 
 /* Keep the fade anchored to the section while the artwork moves. */
 .fade {
