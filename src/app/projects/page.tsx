@@ -4,6 +4,7 @@ import { Header } from "@/widgets/header";
 import { ProjectCatalog } from "@/widgets/project-catalog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Все проекты — Tashev Shahzodbek",
   description: "Сайты, приложения и внутренние системы Шахзода Ташева. Splay, Govorit Tashkent, ARK, музейные проекты и другие работы.",
 };

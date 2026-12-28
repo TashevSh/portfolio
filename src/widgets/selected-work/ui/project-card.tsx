@@ -40,7 +40,7 @@ export function ProjectCard({ project }: { project: Project }) {
       >
         <span className={styles.stage} data-project={project.id} ref={revealOnScroll}>
           <m.span className={styles.preview} style={{ rotateX, rotateY }}>
-            <ProjectImage className={styles.screen} project={project} />
+            <ProjectImage className={styles.screen} project={project} sizes="(max-width: 760px) 75vw, min(36vw, 640px)" />
           </m.span>
         </span>
         <span className={styles.caption} ref={revealOnScroll}>

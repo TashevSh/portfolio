@@ -1,6 +1,7 @@
 .contacts { position: relative; isolation: isolate; overflow: clip; }
 .art {
   inset: 0;
+  content-visibility: auto;
   mask-image: linear-gradient(to top, transparent, #000 24%);
 }
 @media (prefers-reduced-motion: no-preference) {

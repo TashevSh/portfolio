@@ -1,16 +1,21 @@
 "use client";
 
 import { ArrowDown, ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ProjectDialog, ProjectImage, ProjectLinks, type Project } from "@/entities/project";
+import { ProjectDialog, ProjectImage, ProjectLinks, ProjectPicture, type Project } from "@/entities/project";
 import { projectTools } from "@/entities/project/model/tools";
 import { useContent } from "@/shared/content/live";
 import { TechnologyLink } from "@/shared/ui/technology-link";
 import styles from "./project-details.module.css";
 
 const number = (value: number) => String(value).padStart(2, "0");
+
+const coverSizes = {
+  logo: "(max-width: 860px) 90vw, min(50vw, 890px)",
+  portrait: "(max-width: 860px) 34vw, min(19vw, 340px)",
+  screenshot: "(max-width: 860px) 75vw, min(42vw, 750px)",
+};
 
 function Stack({ names }: { names: string[] }) {
   return (
@@ -38,7 +43,7 @@ export function ProjectDetails({ project: initialProject }: { project: Project }
   const slides = chapters.flatMap(({ image }) => image ?? []);
   const cover = (
     <span className={styles.cover} data-project={id} data-preview={project.preview}>
-      <ProjectImage className={styles.artwork} project={project} eager />
+      <ProjectImage className={styles.artwork} project={project} sizes={coverSizes[project.preview ?? "screenshot"]} eager />
     </span>
   );
 
@@ -125,12 +130,9 @@ export function ProjectDetails({ project: initialProject }: { project: Project }
                     className={`shine ${styles.shot}`}
                     aria-label={`Увеличить изображение «${image.alt}»`}
                   >
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.width ?? 1600}
-                      height={image.height ?? 1000}
-                      unoptimized
+                    <ProjectPicture
+                      {...image}
+                      sizes="(max-width: 860px) 90vw, (max-width: 1100px) 42vw, min(51vw, 910px)"
                     />
                     <span className={styles.zoom}><Maximize2 size={18} aria-hidden /></span>
                   </button>
@@ -142,7 +144,7 @@ export function ProjectDetails({ project: initialProject }: { project: Project }
       </div>
 
       <Link href={`/projects/${next.id}`} className={styles.next} transitionTypes={["to-projects"]} data-enter="content">
-        <ProjectImage className={styles.thumbnail} project={next} />
+        <ProjectImage className={styles.thumbnail} project={next} sizes="(max-width: 860px) 20vw, min(14vw, 250px)" />
         <div>
           <p>{home.nextProject}</p>
           <h2>{next.title}</h2>

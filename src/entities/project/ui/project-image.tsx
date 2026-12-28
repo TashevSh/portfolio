@@ -1,25 +1,45 @@
-import Image from "next/image";
+import { imageVariants, projectCover } from "../model/image-variants";
 import type { Project } from "../model/projects";
 
-type ProjectImageProps = {
-  project: Project;
-  className: string;
+type PictureProps = {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  className?: string;
+  sizes: string;
   eager?: boolean;
 };
 
-export function ProjectImage({ project, className, eager }: ProjectImageProps) {
-  const { width, height } = project.imageSize ?? { width: 1600, height: 1000 };
-
+export function ProjectPicture({ src, alt, width = 1600, height = 1000, sizes, className, eager }: PictureProps) {
+  const variants = [...imageVariants(src, width), { src, width }];
   return (
-    <span className={`shine block ${className}`} data-portrait={height > width || undefined}>
-      <Image
-        src={`/projects/${project.id}.webp`}
+    <picture className={className ?? "block"} data-portrait={height > width || undefined}>
+      {process.env.NODE_ENV === "production" && (
+        <source
+          type="image/webp"
+          sizes={sizes}
+          srcSet={variants.map((v) => `${v.src} ${v.width}w`).join(", ")}
+        />
+      )}
+      <img
+        src={src}
         width={width}
         height={height}
+        alt={alt}
         loading={eager ? "eager" : "lazy"}
-        unoptimized
-        alt={project.alt}
+        decoding="async"
+        fetchPriority={eager ? "high" : undefined}
       />
-    </span>
+    </picture>
   );
+}
+
+type ProjectImageProps = Pick<PictureProps, "sizes" | "eager"> & {
+  project: Project;
+  className: string;
+};
+
+export function ProjectImage({ project, className, ...props }: ProjectImageProps) {
+  return <ProjectPicture {...projectCover(project)} {...props} className={`shine block ${className}`} />;
 }

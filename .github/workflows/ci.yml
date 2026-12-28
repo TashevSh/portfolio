@@ -31,6 +31,19 @@ jobs:
         run: |
           test -s out/index.html
           test -s out/projects.html
+          test -s out/sitemap.xml
+          grep -Fqx 'Sitemap: https://tashev.uz/sitemap.xml' out/robots.txt
+          grep -Fqx '<loc>https://tashev.uz/</loc>' out/sitemap.xml
+          grep -Fqx '<loc>https://tashev.uz/projects</loc>' out/sitemap.xml
+          expected=2
+          for page in out/projects/*.html; do
+            slug=$(basename "$page" .html)
+            grep -Fq "<loc>https://tashev.uz/projects/$slug</loc>" out/sitemap.xml
+            expected=$((expected + 1))
+          done
+          test "$(grep -c '<loc>' out/sitemap.xml)" -eq "$expected"
+          test -s out/images/titanium-poster-mobile.avif
+          test -s out/images/titanium-poster.avif
           test -s out/404.html
           test -s out/icon
           test -s out/admin/editor.js

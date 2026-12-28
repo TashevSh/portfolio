@@ -63,8 +63,10 @@ function CatalogList({ active }: { active: Filter }) {
       </div>
       <span className="sr-only" role="status">Показано проектов — {visible.length}</span>
       <ul id="projects" role="list" aria-label="Проекты" className={styles.list}>
-        {visible.map((project) => (
-          <li key={project.id}><ProjectRow project={project} label={home.projectLink} /></li>
+        {visible.map((project, index) => (
+          <li key={project.id}>
+            <ProjectRow project={project} label={home.projectLink} eager={index === 0} />
+          </li>
         ))}
       </ul>
     </div>
