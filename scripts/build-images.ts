@@ -4,10 +4,10 @@ import { defaults } from "../src/shared/content/model";
 
 async function buildImages() {
   for (const name of ["titanium-poster", "titanium-frame"]) {
-    const original = sharp(`public/images/${name}.webp`);
-    const compress = { quality: 64, effort: 4 };
-    await original.clone().resize(1280).avif(compress).toFile(`out/images/${name}-mobile.avif`);
-    await original.avif(compress).toFile(`out/images/${name}.avif`);
+    // Keep every source pixel for the fine ridges, including on high-DPI phones.
+    await sharp(`public/images/${name}.webp`)
+      .avif({ quality: 70, effort: 4 })
+      .toFile(`out/images/${name}.avif`);
   }
 
   const covers = defaults.projects.map(projectCover);
@@ -23,7 +23,7 @@ async function buildImages() {
     }
     await Promise.all(
       imageVariants(src, width).map((variant) =>
-        original.clone().resize(variant.width).webp({ quality: 84, smartSubsample: true }).toFile(`out${variant.src}`),
+        original.clone().resize(variant.width).webp({ quality: 92, smartSubsample: true }).toFile(`out${variant.src}`),
       ),
     );
   }

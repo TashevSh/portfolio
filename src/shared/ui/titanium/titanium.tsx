@@ -16,16 +16,12 @@ export function Titanium({ variant, className }: TitaniumProps) {
   const optimized = process.env.NODE_ENV === "production";
   const poster = {
     "--original": `url("${base}.webp")`,
-    "--large": `url("${base}.avif")`,
-    "--small": `url("${base}-mobile.avif")`,
+    "--avif": `url("${base}.avif")`,
   } as CSSProperties;
   return (
     <>
       {hero && optimized && (
-        <>
-          <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(width <= 740px)" href={`${base}-mobile.avif`} />
-          <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(width > 740px)" href={`${base}.avif`} />
-        </>
+        <link rel="preload" as="image" type="image/avif" fetchPriority="high" href={`${base}.avif`} />
       )}
       <div aria-hidden className={`${styles.art} ${className}`}>
         <canvas hidden ref={canvas} />

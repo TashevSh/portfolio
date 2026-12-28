@@ -14,11 +14,7 @@
 }
 @supports (background-image: image-set(url("") type("image/avif"))) {
   .poster[data-optimized] {
-    --source: var(--large);
-    background-image: image-set(var(--source) type("image/avif"), var(--original) type("image/webp"));
-  }
-  @media (max-width: 740px) {
-    .poster[data-optimized] { --source: var(--small); }
+    background-image: image-set(var(--avif) type("image/avif"), var(--original) type("image/webp"));
   }
 }
 .art canvas:not([hidden]) + .poster { visibility: hidden; }

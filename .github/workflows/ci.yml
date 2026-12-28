@@ -42,7 +42,7 @@ jobs:
             expected=$((expected + 1))
           done
           test "$(grep -c '<loc>' out/sitemap.xml)" -eq "$expected"
-          test -s out/images/titanium-poster-mobile.avif
+          test -s out/images/titanium-frame.avif
           test -s out/images/titanium-poster.avif
           test -s out/404.html
           test -s out/icon

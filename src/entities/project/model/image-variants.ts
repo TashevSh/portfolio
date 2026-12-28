@@ -20,6 +20,7 @@ export function projectCover(project: Project) {
 
 export function imageVariants(src: string, originalWidth: number) {
   return [320, 384, 512, 640, 768, 960, 1152, 1440]
-    .filter((width) => width < originalWidth)
+    // Use the original near its native size instead of recompressing it.
+    .filter((width) => width <= originalWidth * 0.8)
     .map((width) => ({ src: src.replace(/\.webp$/, `-${width}.webp`), width }));
 }
